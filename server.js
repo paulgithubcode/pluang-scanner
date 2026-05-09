@@ -346,22 +346,24 @@ async function start(){
 
   console.log("TOTAL COINS:", coins.length);
 
-  while(true){
+	while(true){
 
-    for(let i = 0; i < coins.length; i++){
+	  const startTime = Date.now();
 
-      await scan(coins[i]);
+	  for(let i = 0; i < coins.length; i++){
 
-      await sleep(300);
+		await scan(coins[i]);
 
-    }
+		await sleep(300);
 
-    console.log("cycle done");
+	  }
 
-    await sleep(60000);
+	  const duration =
+		((Date.now() - startTime)/1000).toFixed(2);
 
-  }
+	  console.log(`cycle done (${duration}s)`);
 
+	}
 }
 
 start();
